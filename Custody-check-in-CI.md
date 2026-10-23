@@ -81,11 +81,11 @@ With `binary`, the action skips the download and its verification.
 
 ## How this repository tests the action
 
-The [custody check workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/476866ee3e86aac2f07de2bc57c45ab8ba03a682/.github/workflows/custody-check.yml) runs the
+The [custody check workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a3a8db1576cfda33345c75a312e7e812e37439fe/.github/workflows/custody-check.yml) runs the
 action on each change to it. One job builds `oic` from the commit and requires
-`pass`. Other jobs replace `oic` with a [stub](https://github.com/0xTheSingularity/open-insititutional-custody/blob/476866ee3e86aac2f07de2bc57c45ab8ba03a682/.github/custody-check/oic-stub.sh)
+`pass`. Other jobs replace `oic` with a [stub](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a3a8db1576cfda33345c75a312e7e812e37439fe/.github/custody-check/oic-stub.sh)
 that exits `3`, exits `1`, or has no `--check` mode. Each job requires a failed
 step with the matching `result`.
 
 Each release also runs the action with no `binary` input on Linux and macOS.
-See the `release-smoke` job in the [release workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/476866ee3e86aac2f07de2bc57c45ab8ba03a682/.github/workflows/release.yml).
+See the `release-smoke` job in the [release workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a3a8db1576cfda33345c75a312e7e812e37439fe/.github/workflows/release.yml).
