@@ -11,6 +11,7 @@
 - [Development](Development)
 - [Custody check in CI](Custody-check-in-CI)
 - [Acceptance test coverage (A01–A38)](Acceptance-test-coverage-A01A38)
+- [Audit readiness (RFC 0002, Gate D)](Audit-readiness-RFC-0002-Gate-D)
 
 **Reference**
 
