@@ -1,0 +1,40 @@
+**[Home](Home)**
+
+**Guides**
+
+- [Getting started](Getting-started)
+- [Follow a treasury payment](Follow-a-treasury-payment)
+- [Custody concepts from first principles](Custody-concepts-from-first-principles)
+- [Development-only local custody stack](Development-only-local-custody-stack)
+- [Approval client](Approval-client)
+- [Run the signer-network tests](Run-the-signer-network-tests)
+- [Development](Development)
+- [Custody check in CI](Custody-check-in-CI)
+- [Acceptance test coverage (A01–A38)](Acceptance-test-coverage-A01A38)
+
+**Reference**
+
+- [Overview](Reference)
+- [Open Institutional Custody quickstart](Open-Institutional-Custody-quickstart)
+- [Architecture](Architecture)
+  - [Authorization authority and exposure](Authorization-authority-and-exposure)
+  - [Signer verification and share release](Signer-verification-and-share-release)
+  - [System overview](System-overview)
+- [Concepts](Concepts)
+  - [Deterministic policy evaluation](Deterministic-policy-evaluation)
+  - [Implementation boundaries and RFC roadmap](Implementation-boundaries-and-RFC-roadmap)
+  - [Security objects and canonical encoding](Security-objects-and-canonical-encoding)
+- [Integrations](Integrations)
+  - [Development and FROST crypto providers](Development-and-FROST-crypto-providers)
+  - [EVM transaction adapter](EVM-transaction-adapter)
+  - [Solana message adapter](Solana-message-adapter)
+- [Operations](Operations)
+  - [Durable state, fencing, and recovery](Durable-state-fencing-and-recovery)
+  - [Signed audit log and checkpoints](Signed-audit-log-and-checkpoints)
+- [Testing](Testing)
+  - [Build and verification guide](Build-and-verification-guide)
+  - [Deterministic chain simulators](Deterministic-chain-simulators)
+- [Workflows](Workflows)
+  - [Broadcast, finality, and uncertain outcomes](Broadcast-finality-and-uncertain-outcomes)
+  - [Build, authorize, and coordinate signing](Build-authorize-and-coordinate-signing)
+  - [Independent approval workflow](Independent-approval-workflow)

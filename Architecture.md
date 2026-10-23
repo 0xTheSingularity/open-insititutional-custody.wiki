@@ -1,0 +1,3 @@
+- [Authorization authority and exposure](Authorization-authority-and-exposure) - Atomic reservations, native resource locks, exposure accounting, ordered freezes, and conservative resolution of possibly issued custody transactions.
+- [Signer verification and share release](Signer-verification-and-share-release) - Independent envelope verification, enrolled trust roots, native payload re-derivation, and durable release gating around the key-share boundary.
+- [System overview](System-overview) - The current custody workspace, component ownership, end-to-end authorization flow, and the boundary between executable libraries and proposed product infrastructure.

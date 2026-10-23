@@ -1,0 +1,2 @@
+- [Deterministic chain simulators](Deterministic-chain-simulators) - Reproducible EVM and Solana development chains with real native signatures, explicit mining/finality, reorg/fork controls, economic effects, and adversarial evidence sources.
+- [Build and verification guide](Build-and-verification-guide) - Workspace and focused Rust checks, executable transfer examples, SDK differential tests, golden-vector conformance, bounded model checking, and the scope of observed validation.

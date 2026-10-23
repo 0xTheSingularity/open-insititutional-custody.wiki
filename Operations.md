@@ -1,0 +1,2 @@
+- [Signed audit log and checkpoints](Signed-audit-log-and-checkpoints) - Signed event chains, replayable file storage, witness checkpoint comparison, authority sink integration, and the limits of audit redaction and failure coupling.
+- [Durable state, fencing, and recovery](Durable-state-fencing-and-recovery) - Authority snapshots and witnesses, one-time cryptographic ledgers, signer generation fencing, service replay logs, and conservative restart boundaries.
