@@ -24,7 +24,7 @@ placeholders with your enrolled input files; they are not bundled demo filenames
 
 The application exporting a package should serialize `built.package`; a raw
 transaction or golden-vector file is not an `ApprovalPackage`. Working package
-construction is shown in the [approval test fixtures](https://github.com/0xTheSingularity/open-insititutional-custody/blob/2fcb8190ded1b69a582a4d5439a5d6b4ea5b0f12/apps/independent-approval-client/tests/common/mod.rs).
+construction is shown in the [approval test fixtures](https://github.com/0xTheSingularity/open-insititutional-custody/blob/4155b082870908b7e7800cfa97edeb6f63a24e45/apps/independent-approval-client/tests/common/mod.rs).
 The repository does not currently ship a package-export server or enrollment UI.
 
 ## Pin trust roots
