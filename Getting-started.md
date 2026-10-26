@@ -105,8 +105,8 @@ required trust/profile/package files and the exact invocation sequence.
 
 ## Integrate the libraries
 
-Use [`services/coordinator/tests/coordinator.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a3a8db1576cfda33345c75a312e7e812e37439fe/services/coordinator/tests/coordinator.rs)
-and its [`common` fixture](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a3a8db1576cfda33345c75a312e7e812e37439fe/services/coordinator/tests/common/mod.rs) as the
+Use [`services/coordinator/tests/coordinator.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/db636a1723e303cb634cd900b3ae81b98cd4a76f/services/coordinator/tests/coordinator.rs)
+and its [`common` fixture](https://github.com/0xTheSingularity/open-insititutional-custody/blob/db636a1723e303cb634cd900b3ae81b98cd4a76f/services/coordinator/tests/common/mod.rs) as the
 working construction example. The integration order is:
 
 1. Enroll objects/trust and providers. Register the intent with `Authority`.
@@ -136,13 +136,13 @@ unauthenticated external API. They rely on surrounding verification.
 The [local-stack recipe](Development-only-local-custody-stack) bootstraps independent development
 approval credentials and runs authenticated HTTP payments against durable EVM
 and Solana simulators. It is a single-machine D1 trial, not a production deployment.
-The separate [Rust/WASM approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a3a8db1576cfda33345c75a312e7e812e37439fe/apps/approver-client/README.md) verifies D2
+The separate [Rust/WASM approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/db636a1723e303cb634cd900b3ae81b98cd4a76f/apps/approver-client/README.md) verifies D2
 certificates and native candidates and exercises passkeys with Chromium's virtual
 authenticator. Its HTTP fixture bridge is not a live Simplex witness service.
 Live-chain clients, production threshold ECDSA, browser witness/gateway integration
 and independently trusted client distribution remain separate implementation work.
 The [network guide](Run-the-signer-network-tests#checks-and-current-limits) lists the remaining
-RFC003 phases; the [protocol v1 contract](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a3a8db1576cfda33345c75a312e7e812e37439fe/spec/protocol-v1.md) describes RFC002
+RFC003 phases; the [protocol v1 contract](https://github.com/0xTheSingularity/open-insititutional-custody/blob/db636a1723e303cb634cd900b3ae81b98cd4a76f/spec/protocol-v1.md) describes RFC002
 behavior and its production limits.
 
 The simulator suites do not establish a production deployment or independent
@@ -158,7 +158,7 @@ explains signature schemes, fee formats, mints, token accounts, and message vers
 | Build runs out of space | Use the [lower-disk build profile](#run-the-full-suite). Review generated build output if space remains insufficient. |
 | A named demo runs zero tests | Copy the full test name and keep `--test coordinator` and `-- --exact`. |
 | Approval input files are missing | Create enrolled roots/profile and export a builder package using the [client guide](Approval-client). |
-| Evidence is stale or a grant expired | Obtain a fresh chain view or a new approval through the normal flow. |
+| Evidence is stale or a grant expired | A candidate's evidence cannot be refreshed. Create a new intent, then approve and submit it within the evidence window (60s for the local approver). |
 | A payment outcome is unknown | Preserve its reservation and signed bytes. Use chain observation or invalidation proof to resolve it. |
 
 Read the [documentation map](Home), [implementation boundaries](Implementation-boundaries-and-RFC-roadmap),
