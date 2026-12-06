@@ -105,8 +105,8 @@ required trust/profile/package files and the exact invocation sequence.
 
 ## Integrate the libraries
 
-Use [`services/coordinator/tests/coordinator.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/4155b082870908b7e7800cfa97edeb6f63a24e45/services/coordinator/tests/coordinator.rs)
-and its [`common` fixture](https://github.com/0xTheSingularity/open-insititutional-custody/blob/4155b082870908b7e7800cfa97edeb6f63a24e45/services/coordinator/tests/common/mod.rs) as the
+Use [`services/coordinator/tests/coordinator.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c6ab5b058ac687a9a8f634a915142d80f3eaa839/services/coordinator/tests/coordinator.rs)
+and its [`common` fixture](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c6ab5b058ac687a9a8f634a915142d80f3eaa839/services/coordinator/tests/common/mod.rs) as the
 working construction example. The integration order is:
 
 1. Enroll objects/trust and providers. Register the intent with `Authority`.
@@ -127,7 +127,7 @@ unauthenticated external API. They rely on surrounding verification.
 | EVM transfers | Native value and registered standard ERC-20 `transfer` calls. Builds EIP-1559 transactions and verifies profile-enabled EIP-155 legacy transactions. |
 | Solana transfers | SOL and classic SPL `TransferChecked`, checked destination token-account creation, and legacy/v0 message verification. Builder emits legacy messages. |
 | Threshold signing | FROST Ed25519 with real DKG and threshold signing, plus D1 network integration tests. No network DKG, share refresh, or recover/replace yet. |
-| EVM signing backend | Development single-key ECDSA. Production threshold ECDSA is not integrated. |
+| EVM signing backend | Development single-key ECDSA in the local stack. A cggmp24 t-of-n threshold ECDSA provider and coordinator driver exist (`crates/crypto-provider-cggmp24-secp256k1`); cggmp24 is not audited, so never use it with real funds. |
 | Authorization | Policy rules, independent approvals, shared exposure, resource reservations, policy versions, and freezes. |
 | Delivery and recovery | Recorded submission attempts, simulated chain clients, source disagreement handling, reorgs, and invalidation proofs. |
 | Durable state and audit | File-backed stores, one-time-state consumption, signer generations, signed audit events, and checkpoints. |
@@ -136,13 +136,13 @@ unauthenticated external API. They rely on surrounding verification.
 The [local-stack recipe](Development-only-local-custody-stack) bootstraps independent development
 approval credentials and runs authenticated HTTP payments against durable EVM
 and Solana simulators. It is a single-machine D1 trial, not a production deployment.
-The separate [Rust/WASM approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/4155b082870908b7e7800cfa97edeb6f63a24e45/apps/approver-client/README.md) verifies D2
+The separate [Rust/WASM approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c6ab5b058ac687a9a8f634a915142d80f3eaa839/apps/approver-client/README.md) verifies D2
 certificates and native candidates and exercises passkeys with Chromium's virtual
 authenticator. Its HTTP fixture bridge is not a live Simplex witness service.
 Live-chain clients, production threshold ECDSA, browser witness/gateway integration
 and independently trusted client distribution remain separate implementation work.
 The [network guide](Run-the-signer-network-tests#checks-and-current-limits) lists the remaining
-RFC003 phases; the [protocol v1 contract](https://github.com/0xTheSingularity/open-insititutional-custody/blob/4155b082870908b7e7800cfa97edeb6f63a24e45/spec/protocol-v1.md) describes RFC002
+RFC003 phases; the [protocol v1 contract](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c6ab5b058ac687a9a8f634a915142d80f3eaa839/spec/protocol-v1.md) describes RFC002
 behavior and its production limits.
 
 The simulator suites do not establish a production deployment or independent
