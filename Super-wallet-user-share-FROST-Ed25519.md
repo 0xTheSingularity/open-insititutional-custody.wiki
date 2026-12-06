@@ -27,7 +27,7 @@ draft is not approved, and it is not part of this repository.
 ## How to use it
 
 The full flow runs in
-[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c6ab5b058ac687a9a8f634a915142d80f3eaa839/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
+[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/5c40211077ea5fb15cb85f9842347a06f9013a84/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
 
 1. **Network key.** The validators run the existing DKG (`run_dkg`, or
    `dkg_part1..3`). Each validator then calls `set_identity_key(seed)`, and
@@ -63,7 +63,11 @@ The full flow runs in
       and sends round 2 to every party.
    5. Each party returns its share.
    6. `aggregate` on a validator, or on the user, returns a standard Ed25519
-      signature under `X_u`. It is checked with `verify_strict`.
+      signature under `X_u`. It is checked with `verify_strict`. If a share
+      is bad, the error is `ErrorCode::MisbehavingParticipant` and
+      `OicError::culprits` names every party (validator or user) whose share
+      fails frost-core's per-share check against the ad-hoc package (test
+      `a_bad_share_in_a_user_session_names_exactly_its_sender`).
    7. `CoSignRecord::collect(..)` followed by `.verify(roster, package)`
       names the validators that took part.
 
