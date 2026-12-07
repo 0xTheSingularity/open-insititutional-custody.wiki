@@ -12,6 +12,7 @@
 - [Custody check in CI](Custody-check-in-CI)
 - [Acceptance test coverage (A01–A38)](Acceptance-test-coverage-A01A38)
 - [Audit readiness (RFC 0002, Gate D)](Audit-readiness-RFC-0002-Gate-D)
+- [ETO acceptance-criteria trace (wallet criteria)](ETO-acceptance-criteria-trace-wallet-criteria)
 - [HSM key protection and TEE attestation (opt-in)](HSM-key-protection-and-TEE-attestation-opt-in)
 - [Super wallet keys on threshold ECDSA (cggmp24): findings](Super-wallet-keys-on-threshold-ECDSA-cggmp24-findings)
 - [Super wallet user share (threshold ECDSA, cggmp24)](Super-wallet-user-share-threshold-ECDSA-cggmp24)
