@@ -1,5 +1,5 @@
 > **Not audited; never use with real funds.** This is the software half of
-> RFC 0001 §7 (gap `0001-13` in [`rfc-gap-audit.json`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/3f67c1e7b5627a6cce244af9ec0fed0951969fca/docs/rfc-gap-audit.json)).
+> RFC 0001 §7 (gap `0001-13` in [`rfc-gap-audit.json`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/docs/rfc-gap-audit.json)).
 > It was tested against **SoftHSM2**, a software PKCS#11 token that keeps
 > its keys in files on the same machine. The attestation tests use
 > documents signed by a **test CA**, plus one real AWS sample document
@@ -35,12 +35,12 @@ Two independent opt-ins:
 
 | Piece | Where |
 | --- | --- |
-| Sealing seam: `KeyProtection`, `AtRestKey::protected` | [`crates/at-rest`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/3f67c1e7b5627a6cce244af9ec0fed0951969fca/crates/at-rest/src/lib.rs) |
-| PKCS#11 backend: `Pkcs11KeyProtection` | [`crates/key-protection-pkcs11`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/3f67c1e7b5627a6cce244af9ec0fed0951969fca/crates/key-protection-pkcs11/src/lib.rs) |
+| Sealing seam: `KeyProtection`, `AtRestKey::protected` | [`crates/at-rest`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/crates/at-rest/src/lib.rs) |
+| PKCS#11 backend: `Pkcs11KeyProtection` | [`crates/key-protection-pkcs11`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/crates/key-protection-pkcs11/src/lib.rs) |
 | Providers that seal shares through it: `with_key_protection` | `crates/crypto-provider-{frost-ed25519,cggmp24-secp256k1,dev}` (`seal.rs`, identical copies) |
-| Roster requirement: `Node.required_attestation`, `AttestationPlatform` | [`crates/membership`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/3f67c1e7b5627a6cce244af9ec0fed0951969fca/crates/membership/src/lib.rs) |
-| `AttestationVerifier`, `NitroVerifier`, `require_attested_build`, `AttestationBinding` | [`crates/tee-attestation`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/3f67c1e7b5627a6cce244af9ec0fed0951969fca/crates/tee-attestation/src/lib.rs) |
-| Node-runner wiring: `node.json` `key_protection`, `tee_attestation` | [`services/node-runner`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/3f67c1e7b5627a6cce244af9ec0fed0951969fca/services/node-runner/src/files.rs) |
+| Roster requirement: `Node.required_attestation`, `AttestationPlatform` | [`crates/membership`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/crates/membership/src/lib.rs) |
+| `AttestationVerifier`, `NitroVerifier`, `require_attested_build`, `AttestationBinding` | [`crates/tee-attestation`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/crates/tee-attestation/src/lib.rs) |
+| Node-runner wiring: `node.json` `key_protection`, `tee_attestation` | [`services/node-runner`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/services/node-runner/src/files.rs) |
 
 ## How to use it with the node runner
 
@@ -234,6 +234,6 @@ Not built:
   §16.3 suggests an HSM where Ed25519 is supported).
 - The token PIN is a file on the node.
 - Per-user super-wallet validator state is still memory-only
-  ([super-wallet-user-share.md](Super-wallet-user-share-FROST-Ed25519)).
+  ([super-wallet-user-share.md](Super-wallet-user-share-FROST-Ed25519-and-BIP340)).
 
 Gate D (external audit, HSM hardware, operators) remains external.

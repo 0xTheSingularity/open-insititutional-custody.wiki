@@ -17,7 +17,7 @@
 - [Share refresh and lost-share repair (FROST Ed25519, A33)](Share-refresh-and-lost-share-repair-FROST-Ed25519-A33)
 - [Super wallet keys on threshold ECDSA (cggmp24): findings](Super-wallet-keys-on-threshold-ECDSA-cggmp24-findings)
 - [Super wallet user share (threshold ECDSA, cggmp24)](Super-wallet-user-share-threshold-ECDSA-cggmp24)
-- [Super wallet user share (FROST Ed25519)](Super-wallet-user-share-FROST-Ed25519)
+- [Super wallet user share (FROST Ed25519 and BIP340)](Super-wallet-user-share-FROST-Ed25519-and-BIP340)
 
 **Reference**
 

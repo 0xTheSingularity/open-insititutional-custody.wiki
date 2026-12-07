@@ -7,13 +7,15 @@
 
 ## What it is
 
-This is the ECDSA version of [the FROST user share](Super-wallet-user-share-FROST-Ed25519).
+This is the ECDSA version of [the FROST user share](Super-wallet-user-share-FROST-Ed25519-and-BIP340).
 It covers both secp256k1 schemes in
 `crates/crypto-provider-cggmp24-secp256k1`:
 
 - EVM: `EcdsaSecp256k1Keccak256Prehashed`.
 - Bitcoin segwit v0: `EcdsaSecp256k1Sha256dPrehashed`, P2WPKH with the
-  BIP-143 sighash. Taproot is deferred.
+  BIP-143 sighash. Taproot (P2TR) is not in this backend: it runs on the
+  separate BIP340 network key in `crates/crypto-provider-frost-secp256k1-tr`
+  (see [the FROST user share, BIP340](Super-wallet-user-share-FROST-Ed25519-and-BIP340#bip340-bitcoin-taproot)).
 
 A user's key for one scheme is
 
@@ -33,9 +35,9 @@ sign, and neither can the user alone. The design follows
 ## How to use it
 
 The calls run end to end in
-[`tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/3f67c1e7b5627a6cce244af9ec0fed0951969fca/crates/crypto-provider-cggmp24-secp256k1/tests/user_share.rs)
+[`tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/crates/crypto-provider-cggmp24-secp256k1/tests/user_share.rs)
 (2-of-3) and
-[`tests/user_share_ac.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/3f67c1e7b5627a6cce244af9ec0fed0951969fca/crates/crypto-provider-cggmp24-secp256k1/tests/user_share_ac.rs)
+[`tests/user_share_ac.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/crates/crypto-provider-cggmp24-secp256k1/tests/user_share_ac.rs)
 (5-of-7 reshared to 5-of-9).
 
 1. **Network key, once per scheme.** Create one
