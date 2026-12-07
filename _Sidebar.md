@@ -14,6 +14,7 @@
 - [Audit readiness (RFC 0002, Gate D)](Audit-readiness-RFC-0002-Gate-D)
 - [HSM key protection and TEE attestation (opt-in)](HSM-key-protection-and-TEE-attestation-opt-in)
 - [Super wallet keys on threshold ECDSA (cggmp24): findings](Super-wallet-keys-on-threshold-ECDSA-cggmp24-findings)
+- [Super wallet user share (threshold ECDSA, cggmp24)](Super-wallet-user-share-threshold-ECDSA-cggmp24)
 - [Super wallet user share (FROST Ed25519)](Super-wallet-user-share-FROST-Ed25519)
 
 **Reference**

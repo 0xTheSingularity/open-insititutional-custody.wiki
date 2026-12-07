@@ -309,7 +309,7 @@ dealings are also encrypted to the recipient's roster participant key:
 ephemeral X25519 to the Ed25519 key's Montgomery form, a SHA-256 key derivation
 and ChaCha20-Poly1305, bound to the roster, ceremony, key and both
 participants. This is this repository's answer to RFC 0003 §19.5 and a
-choice, not a reviewed standard: **it needs specialist cryptography review**
+choice, not a reviewed standard: **it needs specialist cryptography review by Naman**
 (Ed25519 participant keys reused for X25519, the SHA-256 key derivation, a
 fixed nonce under per-message keys) before it protects real key material. A core
 stores the key under `ceremony_key_paths(key_store, ..)` and loads it only
@@ -416,7 +416,7 @@ real fixed-committee certificates, re-executes native blocks, decodes EVM/Solana
 candidates, constructs the grant challenge and checks the WebAuthn assertion.
 It confirms approval only after the exact grant appears in verified ordered
 state, not after a gateway acknowledgement. See its [build, trust and HTTP
-contracts](https://github.com/0xTheSingularity/open-insititutional-custody/blob/d7ba814e30dea8d63417e550b403733db7d17c19/apps/approver-client/README.md).
+contracts](https://github.com/0xTheSingularity/open-insititutional-custody/blob/15d43220f6fc67c6a60346e8c10ae17618d823bd/apps/approver-client/README.md).
 
 ### Embed the authenticated node HTTP API
 
@@ -460,7 +460,7 @@ On an ambiguous POST response, reconcile verified history instead of retrying
 the mutation automatically.
 
 The default Chromium harness uses a native fixture bridge; it does not run
-Simplex. The [opt-in live harness](https://github.com/0xTheSingularity/open-insititutional-custody/blob/d7ba814e30dea8d63417e550b403733db7d17c19/apps/approver-client/README.md#live-simplex--native-http--wasm--webauthn)
+Simplex. The [opt-in live harness](https://github.com/0xTheSingularity/open-insititutional-custody/blob/15d43220f6fc67c6a60346e8c10ae17618d823bd/apps/approver-client/README.md#live-simplex--native-http--wasm--webauthn)
 instead runs four real TCP consensus hosts and two independently replaying HTTP
 nodes. Both EVM and Solana journeys verify actual endpoint checkpoints in WASM,
 submit a virtual-WebAuthn approval once, and confirm only after its genuine
@@ -501,5 +501,5 @@ No security audit, consensus-safety result, production performance claim, or
 production deployment follows from these tests. Production threshold ECDSA and
 live-chain clients also remain outside the current implementation.
 
-Continue with the [RFC003 acceptance matrix](https://github.com/0xTheSingularity/open-insititutional-custody/blob/d7ba814e30dea8d63417e550b403733db7d17c19/spec/rfc-0003-institution-operated-signer-network.md#17-acceptance-tests),
+Continue with the [RFC003 acceptance matrix](https://github.com/0xTheSingularity/open-insititutional-custody/blob/15d43220f6fc67c6a60346e8c10ae17618d823bd/spec/rfc-0003-institution-operated-signer-network.md#17-acceptance-tests),
 [development checks](Development), and the [payment walkthrough](Follow-a-treasury-payment).
