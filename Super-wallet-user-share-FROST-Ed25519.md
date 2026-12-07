@@ -28,7 +28,7 @@ draft is not approved, and it is not part of this repository.
 ## How to use it
 
 The full flow runs in
-[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c9cfc6965f934ecdecfd39825f3c0f92cc24ec87/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
+[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f35eb2c7f91d4b08007305c8ee1a5700d0bb7792/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
 
 1. **Network key.** The validators run the existing DKG (`run_dkg`, or
    `dkg_part1..3`). Each validator then calls `set_identity_key(seed)`, and
@@ -410,6 +410,13 @@ a wrong mask then fails the unsealed-share check with the same error.
 - **The user side does not check validators' identity attestations.** The
   coordinator's `CoSignRecord::verify` does, and so does each validator for
   its peers.
+- **Share refresh (A33).** A refresh of the network key
+  (`docs/share-refresh-and-repair.md`) keeps every user's address and moves
+  the views to the new epoch, but a validator holding a rotation addend, an
+  escrow share, a backup share or a held pending-rotation share for the key
+  refuses it; move such keys with the committee change (`reshare_deal` /
+  `reshare_receive`) instead. Lost-share repair refuses `sw-user:` participants as target or
+  helper.
 - **Departed validators.** `erase_key` clears memory. Sealed copies and
   former committees remain a risk, as ETO's draft states.
 - **ECDSA.** Backup recovery, the exit authority order, agent changes and
