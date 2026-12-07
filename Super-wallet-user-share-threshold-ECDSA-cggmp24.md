@@ -33,9 +33,9 @@ sign, and neither can the user alone. The design follows
 ## How to use it
 
 The calls run end to end in
-[`tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f35eb2c7f91d4b08007305c8ee1a5700d0bb7792/crates/crypto-provider-cggmp24-secp256k1/tests/user_share.rs)
+[`tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/5dd71ffd9c913bd0199e436c49da4ca0c25d9770/crates/crypto-provider-cggmp24-secp256k1/tests/user_share.rs)
 (2-of-3) and
-[`tests/user_share_ac.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f35eb2c7f91d4b08007305c8ee1a5700d0bb7792/crates/crypto-provider-cggmp24-secp256k1/tests/user_share_ac.rs)
+[`tests/user_share_ac.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/5dd71ffd9c913bd0199e436c49da4ca0c25d9770/crates/crypto-provider-cggmp24-secp256k1/tests/user_share_ac.rs)
 (5-of-7 reshared to 5-of-9).
 
 1. **Network key, once per scheme.** Create one
