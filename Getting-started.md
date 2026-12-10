@@ -21,8 +21,8 @@ workspace Rust 1.85 declaration is not a verified minimum for the locked depende
 graph. Network builds also require CMake and a native C/C++ toolchain on Linux.
 
 ```sh
-git clone https://github.com/0xTheSingularity/oss-wallet-insitutional.git
-cd oss-wallet-insitutional
+git clone https://github.com/0xTheSingularity/open-insititutional-custody.git
+cd open-insititutional-custody
 rustc --version
 cargo --version
 cargo build --workspace --locked
@@ -105,8 +105,8 @@ required trust/profile/package files and the exact invocation sequence.
 
 ## Integrate the libraries
 
-Use [`services/coordinator/tests/coordinator.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/services/coordinator/tests/coordinator.rs)
-and its [`common` fixture](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/services/coordinator/tests/common/mod.rs) as the
+Use [`services/coordinator/tests/coordinator.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/services/coordinator/tests/coordinator.rs)
+and its [`common` fixture](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/services/coordinator/tests/common/mod.rs) as the
 working construction example. The integration order is:
 
 1. Enroll objects/trust and providers. Register the intent with `Authority`.
@@ -133,16 +133,21 @@ unauthenticated external API. They rely on surrounding verification.
 | Durable state and audit | File-backed stores, one-time-state consumption, signer generations, signed audit events, and checkpoints. |
 | Product and networking | Runnable local D1 HTTP stack and roster-admitted Commonware libraries; fixed-committee D2 consensus and synced signing capabilities. No production launcher or committee handoff. |
 
+To run the whole local product (custody API, browser approver and console)
+with one command, run `scripts/oic-up.sh`; see
+[Start everything with one command](Development-only-local-custody-stack#start-everything-with-one-command).
+Not audited; never use with real funds.
+
 The [local-stack recipe](Development-only-local-custody-stack) bootstraps independent development
 approval credentials and runs authenticated HTTP payments against durable EVM
 and Solana simulators. It is a single-machine D1 trial, not a production deployment.
-The separate [Rust/WASM approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/apps/approver-client/README.md) verifies D2
+The separate [Rust/WASM approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/apps/approver-client/README.md) verifies D2
 certificates and native candidates and exercises passkeys with Chromium's virtual
 authenticator. Its HTTP fixture bridge is not a live Simplex witness service.
 Live-chain clients, production threshold ECDSA, browser witness/gateway integration
 and independently trusted client distribution remain separate implementation work.
 The [network guide](Run-the-signer-network-tests#checks-and-current-limits) lists the remaining
-RFC003 phases; the [protocol v1 contract](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/spec/protocol-v1.md) describes RFC002
+RFC003 phases; the [protocol v1 contract](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/spec/protocol-v1.md) describes RFC002
 behavior and its production limits.
 
 The simulator suites do not establish a production deployment or independent

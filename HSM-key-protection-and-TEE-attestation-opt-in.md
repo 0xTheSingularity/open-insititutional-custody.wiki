@@ -1,5 +1,5 @@
 > **Not audited; never use with real funds.** This is the software half of
-> RFC 0001 §7 (gap `0001-13` in [`rfc-gap-audit.json`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/docs/rfc-gap-audit.json)).
+> RFC 0001 §7 (gap `0001-13` in [`rfc-gap-audit.json`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/docs/rfc-gap-audit.json)).
 > It was tested against **SoftHSM2**, a software PKCS#11 token that keeps
 > its keys in files on the same machine. The attestation tests use
 > documents signed by a **test CA**, plus one real AWS sample document
@@ -35,12 +35,12 @@ Two independent opt-ins:
 
 | Piece | Where |
 | --- | --- |
-| Sealing seam: `KeyProtection`, `AtRestKey::protected` | [`crates/at-rest`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/crates/at-rest/src/lib.rs) |
-| PKCS#11 backend: `Pkcs11KeyProtection` | [`crates/key-protection-pkcs11`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/crates/key-protection-pkcs11/src/lib.rs) |
+| Sealing seam: `KeyProtection`, `AtRestKey::protected` | [`crates/at-rest`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/crates/at-rest/src/lib.rs) |
+| PKCS#11 backend: `Pkcs11KeyProtection` | [`crates/key-protection-pkcs11`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/crates/key-protection-pkcs11/src/lib.rs) |
 | Providers that seal shares through it: `with_key_protection` | `crates/crypto-provider-{frost-ed25519,cggmp24-secp256k1,dev}` (`seal.rs`, identical copies) |
-| Roster requirement: `Node.required_attestation`, `AttestationPlatform` | [`crates/membership`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/crates/membership/src/lib.rs) |
-| `AttestationVerifier`, `NitroVerifier`, `require_attested_build`, `AttestationBinding` | [`crates/tee-attestation`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/crates/tee-attestation/src/lib.rs) |
-| Node-runner wiring: `node.json` `key_protection`, `tee_attestation` | [`services/node-runner`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/a8d7e11efe2a05c1bcf7c92eeb676b89b0e792b3/services/node-runner/src/files.rs) |
+| Roster requirement: `Node.required_attestation`, `AttestationPlatform` | [`crates/membership`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/crates/membership/src/lib.rs) |
+| `AttestationVerifier`, `NitroVerifier`, `require_attested_build`, `AttestationBinding` | [`crates/tee-attestation`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/crates/tee-attestation/src/lib.rs) |
+| Node-runner wiring: `node.json` `key_protection`, `tee_attestation` | [`services/node-runner`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/7945a33e8452b6e6eea9bc938e2277217778a7f5/services/node-runner/src/files.rs) |
 
 ## How to use it with the node runner
 
