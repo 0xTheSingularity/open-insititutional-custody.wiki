@@ -23,7 +23,7 @@ Use [core concepts](Custody-concepts-from-first-principles) when a custody term 
 | Exercise D1 signing and D2 consensus over Commonware | [Signer network](Run-the-signer-network-tests) |
 | Keep sealing keys in a PKCS#11 token and require TEE attestation (opt-in, not audited) | [HSM key protection and TEE attestation](HSM-key-protection-and-TEE-attestation-opt-in) |
 | See which RFC 0001 acceptance scenarios have tests | [Acceptance test coverage](Acceptance-test-coverage-A01A38) |
-| Build the separate fixed-committee WASM/passkey verifier | [Independent D2 approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/df66d743a63a4697340dc2809b722fd110752f2b/apps/approver-client/README.md) |
+| Build the separate fixed-committee WASM/passkey verifier | [Independent D2 approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/99452267f6eba14c830f33d6e3e76687d6226d29/apps/approver-client/README.md) |
 | Choose tests, check vectors and run the authority model | [Development](Development) |
 | Find a subsystem or trace its behavior | [OpenWiki quickstart](Open-Institutional-Custody-quickstart) |
 
@@ -52,10 +52,10 @@ Use [core concepts](Custody-concepts-from-first-principles) when a custody term 
 An RFC proposes requirements or a design. Source code and tests establish which
 parts exist today.
 
-- [RFC 0001](https://github.com/0xTheSingularity/open-insititutional-custody/blob/df66d743a63a4697340dc2809b722fd110752f2b/spec/rfc-0001-open-institutional-custody.md): custody, authorization, signing, and chain behavior.
-- [RFC 0002](https://github.com/0xTheSingularity/open-insititutional-custody/blob/df66d743a63a4697340dc2809b722fd110752f2b/spec/rfc-0002-product-completion.md): treasury product, accounting, operation, and acceptance tests.
-- [RFC 0003](https://github.com/0xTheSingularity/open-insititutional-custody/blob/df66d743a63a4697340dc2809b722fd110752f2b/spec/rfc-0003-institution-operated-signer-network.md): proposed institution network and approver light client.
-- [RFC 0004](https://github.com/0xTheSingularity/open-insititutional-custody/blob/df66d743a63a4697340dc2809b722fd110752f2b/spec/RFC004/README.md): product experience, installation, migration, UI workflows, and illustrative mockups.
+- [RFC 0001](https://github.com/0xTheSingularity/open-insititutional-custody/blob/99452267f6eba14c830f33d6e3e76687d6226d29/spec/rfc-0001-open-institutional-custody.md): custody, authorization, signing, and chain behavior.
+- [RFC 0002](https://github.com/0xTheSingularity/open-insititutional-custody/blob/99452267f6eba14c830f33d6e3e76687d6226d29/spec/rfc-0002-product-completion.md): treasury product, accounting, operation, and acceptance tests.
+- [RFC 0003](https://github.com/0xTheSingularity/open-insititutional-custody/blob/99452267f6eba14c830f33d6e3e76687d6226d29/spec/rfc-0003-institution-operated-signer-network.md): proposed institution network and approver light client.
+- [RFC 0004](https://github.com/0xTheSingularity/open-insititutional-custody/blob/99452267f6eba14c830f33d6e3e76687d6226d29/spec/RFC004/README.md): product experience, installation, migration, UI workflows, and illustrative mockups.
 
 ## Documentation ownership
 

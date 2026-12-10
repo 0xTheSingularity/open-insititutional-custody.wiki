@@ -32,7 +32,7 @@ draft is not approved, and it is not part of this repository.
 ## How to use it
 
 The full flow runs in
-[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/df66d743a63a4697340dc2809b722fd110752f2b/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
+[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/99452267f6eba14c830f33d6e3e76687d6226d29/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
 
 1. **Network key.** The validators run the existing DKG (`run_dkg`, or
    `dkg_part1..3`). Each validator then calls `set_identity_key(seed)`, and

@@ -15,7 +15,7 @@
 - [ETO acceptance-criteria trace (wallet criteria)](ETO-acceptance-criteria-trace-wallet-criteria)
 - [HSM key protection and TEE attestation (opt-in)](HSM-key-protection-and-TEE-attestation-opt-in)
 - [How to screen destinations and require an automated co-signer](How-to-screen-destinations-and-require-an-automated-co-signer)
-- [Share refresh and lost-share repair (FROST Ed25519, A33)](Share-refresh-and-lost-share-repair-FROST-Ed25519-A33)
+- [Share refresh and lost-share repair (FROST Ed25519 and cggmp24 secp256k1, A33)](Share-refresh-and-lost-share-repair-FROST-Ed25519-and-cggmp24-secp256k1-A33)
 - [Super wallet keys on threshold ECDSA (cggmp24): findings](Super-wallet-keys-on-threshold-ECDSA-cggmp24-findings)
 - [Super wallet user share (threshold ECDSA, cggmp24)](Super-wallet-user-share-threshold-ECDSA-cggmp24)
 - [Super wallet user share (FROST Ed25519 and BIP340)](Super-wallet-user-share-FROST-Ed25519-and-BIP340)
