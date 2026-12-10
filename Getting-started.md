@@ -105,8 +105,8 @@ required trust/profile/package files and the exact invocation sequence.
 
 ## Integrate the libraries
 
-Use [`services/coordinator/tests/coordinator.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/services/coordinator/tests/coordinator.rs)
-and its [`common` fixture](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/services/coordinator/tests/common/mod.rs) as the
+Use [`services/coordinator/tests/coordinator.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/43df078f91dbef493dbfbb20c7e1c490fe0bd21c/services/coordinator/tests/coordinator.rs)
+and its [`common` fixture](https://github.com/0xTheSingularity/open-insititutional-custody/blob/43df078f91dbef493dbfbb20c7e1c490fe0bd21c/services/coordinator/tests/common/mod.rs) as the
 working construction example. The integration order is:
 
 1. Enroll objects/trust and providers. Register the intent with `Authority`.
@@ -136,13 +136,13 @@ unauthenticated external API. They rely on surrounding verification.
 The [local-stack recipe](Development-only-local-custody-stack) bootstraps independent development
 approval credentials and runs authenticated HTTP payments against durable EVM
 and Solana simulators. It is a single-machine D1 trial, not a production deployment.
-The separate [Rust/WASM approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/apps/approver-client/README.md) verifies D2
+The separate [Rust/WASM approver](https://github.com/0xTheSingularity/open-insititutional-custody/blob/43df078f91dbef493dbfbb20c7e1c490fe0bd21c/apps/approver-client/README.md) verifies D2
 certificates and native candidates and exercises passkeys with Chromium's virtual
 authenticator. Its HTTP fixture bridge is not a live Simplex witness service.
 Live-chain clients, production threshold ECDSA, browser witness/gateway integration
 and independently trusted client distribution remain separate implementation work.
 The [network guide](Run-the-signer-network-tests#checks-and-current-limits) lists the remaining
-RFC003 phases; the [protocol v1 contract](https://github.com/0xTheSingularity/open-insititutional-custody/blob/9045bf68b6e7303cf2a78538a349245d08871512/spec/protocol-v1.md) describes RFC002
+RFC003 phases; the [protocol v1 contract](https://github.com/0xTheSingularity/open-insititutional-custody/blob/43df078f91dbef493dbfbb20c7e1c490fe0bd21c/spec/protocol-v1.md) describes RFC002
 behavior and its production limits.
 
 The simulator suites do not establish a production deployment or independent
