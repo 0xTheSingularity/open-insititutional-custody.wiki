@@ -10,12 +10,12 @@ jobs:
   custody:
     runs-on: ubuntu-latest
     steps:
-      - uses: 0xTheSingularity/open-insititutional-custody@v0.1.3
+      - uses: 0xTheSingularity/open-insititutional-custody@v0.1.4
 ```
 
 The action needs no inputs. It does three things:
 
-1. It installs the `oic` release that matches the action's tag (`v0.1.3` in this
+1. It installs the `oic` release that matches the action's tag (`v0.1.4` in this
    example).
 2. It verifies the download before it runs anything: the SHA-256 checksum, the
    cosign signature, and the build provenance attestation from this
@@ -60,7 +60,7 @@ repository, pass it as `binary`:
 
 ```yaml
       - run: cargo build -p oic-cli --locked
-      - uses: 0xTheSingularity/open-insititutional-custody@v0.1.3
+      - uses: 0xTheSingularity/open-insititutional-custody@v0.1.4
         with:
           binary: target/debug/oic
 ```
@@ -71,7 +71,7 @@ With `binary`, the action skips the download and its verification.
 
 | Input | Default | Description |
 | --- | --- | --- |
-| `version` | The action's tag, else the latest release | The `oic` release tag to install, for example `v0.1.3`. |
+| `version` | The action's tag, else the latest release | The `oic` release tag to install, for example `v0.1.4`. |
 | `binary` | None | The path to an `oic` binary to check instead of a release. |
 
 | Output | Description |
@@ -81,11 +81,11 @@ With `binary`, the action skips the download and its verification.
 
 ## How this repository tests the action
 
-The [custody check workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/fe768b4f506a5e60b6ec4769878d35f80210a155/.github/workflows/custody-check.yml) runs the
+The [custody check workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c225753285766a5bcc90c6d9baf30386f4f86665/.github/workflows/custody-check.yml) runs the
 action on each change to it. One job builds `oic` from the commit and requires
-`pass`. Other jobs replace `oic` with a [stub](https://github.com/0xTheSingularity/open-insititutional-custody/blob/fe768b4f506a5e60b6ec4769878d35f80210a155/.github/custody-check/oic-stub.sh)
+`pass`. Other jobs replace `oic` with a [stub](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c225753285766a5bcc90c6d9baf30386f4f86665/.github/custody-check/oic-stub.sh)
 that exits `3`, exits `1`, or has no `--check` mode. Each job requires a failed
 step with the matching `result`.
 
 Each release also runs the action with no `binary` input on Linux and macOS.
-See the `release-smoke` job in the [release workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/fe768b4f506a5e60b6ec4769878d35f80210a155/.github/workflows/release.yml).
+See the `release-smoke` job in the [release workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c225753285766a5bcc90c6d9baf30386f4f86665/.github/workflows/release.yml).
