@@ -485,7 +485,7 @@ real fixed-committee certificates, re-executes native blocks, decodes EVM/Solana
 candidates, constructs the grant challenge and checks the WebAuthn assertion.
 It confirms approval only after the exact grant appears in verified ordered
 state, not after a gateway acknowledgement. See its [build, trust and HTTP
-contracts](https://github.com/0xTheSingularity/open-insititutional-custody/blob/2bcbb5474bbaa6fb3da5def96c76d9d88b90326f/apps/approver-client/README.md).
+contracts](https://github.com/0xTheSingularity/open-insititutional-custody/blob/49a21cf8650a89142a2659026e35aba44da42185/apps/approver-client/README.md).
 
 ### Embed the authenticated node HTTP API
 
@@ -529,7 +529,7 @@ On an ambiguous POST response, reconcile verified history instead of retrying
 the mutation automatically.
 
 The default Chromium harness uses a native fixture bridge; it does not run
-Simplex. The [opt-in live harness](https://github.com/0xTheSingularity/open-insititutional-custody/blob/2bcbb5474bbaa6fb3da5def96c76d9d88b90326f/apps/approver-client/README.md#live-simplex--native-http--wasm--webauthn)
+Simplex. The [opt-in live harness](https://github.com/0xTheSingularity/open-insititutional-custody/blob/49a21cf8650a89142a2659026e35aba44da42185/apps/approver-client/README.md#live-simplex--native-http--wasm--webauthn)
 instead runs four real TCP consensus hosts and two independently replaying HTTP
 nodes. Both EVM and Solana journeys verify actual endpoint checkpoints in WASM,
 submit a virtual-WebAuthn approval once, and confirm only after its genuine
@@ -570,5 +570,5 @@ No security audit, consensus-safety result, production performance claim, or
 production deployment follows from these tests. Production threshold ECDSA and
 live-chain clients also remain outside the current implementation.
 
-Continue with the [RFC003 acceptance matrix](https://github.com/0xTheSingularity/open-insititutional-custody/blob/2bcbb5474bbaa6fb3da5def96c76d9d88b90326f/spec/rfc-0003-institution-operated-signer-network.md#17-acceptance-tests),
+Continue with the [RFC003 acceptance matrix](https://github.com/0xTheSingularity/open-insititutional-custody/blob/49a21cf8650a89142a2659026e35aba44da42185/spec/rfc-0003-institution-operated-signer-network.md#17-acceptance-tests),
 [development checks](Development), and the [payment walkthrough](Follow-a-treasury-payment).
