@@ -32,11 +32,16 @@ draft is not approved, and it is not part of this repository.
 ## How to use it
 
 The full flow runs in
-[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/939b4d1a08657b21604a4717e81a7a6bc9ee8449/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
+[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/1bc02e34ec94533b29c9a22de1a61a44ebd31936/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
 
 1. **Network key.** The validators run the existing DKG (`run_dkg`, or
    `dkg_part1..3`). Each validator then calls `set_identity_key(seed)`, and
    calls `set_peer_identity(peer, key)` for every peer.
+   With these keys every validator signs its signature share
+   ([`signed_share`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/1bc02e34ec94533b29c9a22de1a61a44ebd31936/crates/crypto-provider-frost/src/signed_share.rs)),
+   `aggregate` accepts only signed shares from validators, and
+   `FrostEd25519UserSigner::with_validator_identities` gives the user side
+   the same check, so `OicError::culprits` names a proven sender.
 2. **Share secret.** The user picks one source:
    - **Wallet signature.** Call `enrollment_message(...)` to get `M(W)` in
      EIP-4361 form. The wallet signs it twice. Pass both signatures to
