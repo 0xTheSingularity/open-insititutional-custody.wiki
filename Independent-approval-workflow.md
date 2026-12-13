@@ -20,7 +20,7 @@ cargo build -p oic-approval-client --locked
 ./target/debug/oic-approve approve --help
 ```
 
-All examples below run from the repository root after building. They require operator-supplied enrolled profile and public administrator keys, plus an actual package exported from the builder. Test fixtures in [`tests/common/mod.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/1a6443f86cda3d03331d138cf92046136c76501b/apps/independent-approval-client/tests/common/mod.rs) demonstrate construction; no production enrollment or package service is shipped.
+All examples below run from the repository root after building. They require operator-supplied enrolled profile and public administrator keys, plus an actual package exported from the builder. Test fixtures in [`tests/common/mod.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/939b4d1a08657b21604a4717e81a7a6bc9ee8449/apps/independent-approval-client/tests/common/mod.rs) demonstrate construction; no production enrollment or package service is shipped.
 
 ## Trust and credential setup
 
