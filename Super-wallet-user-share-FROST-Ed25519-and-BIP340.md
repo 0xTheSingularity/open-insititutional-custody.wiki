@@ -32,13 +32,13 @@ draft is not approved, and it is not part of this repository.
 ## How to use it
 
 The full flow runs in
-[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/77d6c6e2c4addbb129077d487df0aa3535ec6921/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
+[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/2aa15eee0abd275bdbd9a2c0c325e29c5becbed2/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
 
 1. **Network key.** The validators run the existing DKG (`run_dkg`, or
    `dkg_part1..3`). Each validator then calls `set_identity_key(seed)`, and
    calls `set_peer_identity(peer, key)` for every peer.
    With these keys every validator signs its signature share
-   ([`signed_share`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/77d6c6e2c4addbb129077d487df0aa3535ec6921/crates/crypto-provider-frost/src/signed_share.rs)),
+   ([`signed_share`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/2aa15eee0abd275bdbd9a2c0c325e29c5becbed2/crates/crypto-provider-frost/src/signed_share.rs)),
    `aggregate` accepts only signed shares from validators, and
    `FrostEd25519UserSigner::with_validator_identities` gives the user side
    the same check, so `OicError::culprits` names a proven sender.
@@ -356,7 +356,7 @@ commitment). Read the identities from `GET /v1/users/{root}`
 | Backup recovery | `POST /v1/users/{root}/recoveries`, `/cancel`, `/complete` | `{proof}`, `{signature}`, `{mask}` |
 | Escrow recovery | `POST /v1/users/{root}/escrow/requests`, `/cancel`, `/complete`; `.../escrow/withdraw` | `{signature}`, `{signature}`, `{}`; `{signature}` |
 | Agent | `POST /v1/users/{root}/agent`, `.../agent/change` | `{capability, signature}`, `{change, signature}` |
-| Wallet at `X_u` (local stack only) | `POST /local/v1/users/{root}/wallet` | none; replies `{wallet, material_enrollment}` |
+| Wallet at `X_u` (local stack only) | `POST /local/v1/users/{root}/wallet` | none; replies `{wallet, material_enrollment, signers_activate_at}` |
 
 Delays use the API's clock. A held rotation, a backup or escrow recovery
 request, and the cancel or completion that ends each, append a signed
@@ -381,8 +381,13 @@ The handoff's `console.json` bearer holds `read`, `propose`, `submit` and
 Solana wallet `sw-user-wallet-<root hex>` at `X_u` in vault `operating`,
 approves the configuration proposal with both development admins, adds the
 user key and the wallet to every running signer's material enrollment, and
-replies `{wallet, material_enrollment}`; calling it again returns the same
-wallet. It answers 409 on an install without `development-admin-keys.json`.
+replies `{wallet, material_enrollment, signers_activate_at}`; calling it
+again returns the same wallet. `signers_activate_at` is `null` when every
+signer holds the enrollment in force; when signer governance sets a
+privilege expansion delay it is the time the signers put it in force, and
+until then they refuse envelopes from the wallet. It answers 409 on an
+install without `development-admin-keys.json`, and 403, before the wallet
+goes active, when the development admins lack the signer quorum.
 Fund `X_u` with the simulator operator bearer (`POST /local/v1/controls`
 with `"to": "0x<X_u hex>"`; the console has no simulator control), then
 create intents from the wallet as usual while the device answers
