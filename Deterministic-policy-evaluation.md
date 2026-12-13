@@ -4,7 +4,7 @@ _Policy binding, hard-deny precedence, first-match rule selection, approval sema
 
 ## Authentication comes before evaluation
 
-`PolicyInput` assumes that its caller authenticated policy, grants, and evidence. The kernel recomputes policy and intent hashes and checks bindings; `evaluate` does not itself verify every grant signature. The builder calls `verify_grants`, signers independently authenticate policy/destination/grants, and the authority verifies administrative policy activation. Helpers in [`hashing.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/e66904982e2a23d1b9bc9c441104067e471dc90a/crates/policy-kernel/src/hashing.rs) verify explicit-scheme Ed25519 signatures and count distinct enrolled administrative credentials.
+`PolicyInput` assumes that its caller authenticated policy, grants, and evidence. The kernel recomputes policy and intent hashes and checks bindings; `evaluate` does not itself verify every grant signature. The builder calls `verify_grants`, signers independently authenticate policy/destination/grants, and the authority verifies administrative policy activation. Helpers in [`hashing.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/2d861065ffe0f6f0b8a11777c065d14635e7e178/crates/policy-kernel/src/hashing.rs) verify explicit-scheme Ed25519 signatures and count distinct enrolled administrative credentials.
 
 ## Fixed decision pipeline
 
@@ -54,4 +54,4 @@ Distinct valid credential ids count once. Invalid or duplicate grants add reason
 cargo test -p oic-policy-kernel --locked
 ```
 
-[`tests.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/e66904982e2a23d1b9bc9c441104067e471dc90a/crates/policy-kernel/src/tests.rs) covers hard-deny dominance, epoch/hash/scope mismatches, freshness/trust, exclusive grant expiry, duplicate approvers, proposer rules, bounded templates, midnight windows, limit equality, missing exposure and overflow, automated rules, and deterministic/property-based behavior. For the complete approval path, read [independent approval](Independent-approval-workflow).
+[`tests.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/2d861065ffe0f6f0b8a11777c065d14635e7e178/crates/policy-kernel/src/tests.rs) covers hard-deny dominance, epoch/hash/scope mismatches, freshness/trust, exclusive grant expiry, duplicate approvers, proposer rules, bounded templates, midnight windows, limit equality, missing exposure and overflow, automated rules, and deterministic/property-based behavior. For the complete approval path, read [independent approval](Independent-approval-workflow).
