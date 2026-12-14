@@ -1,6 +1,6 @@
 _Distinguishes executable custody components and tested domain schemas from proposed accounting, deployment, Commonware networking, and browser light-client requirements._
 
-The authoritative implementation map is the root [`Cargo.toml`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/8105640da797eae897128e7adccd93717c6e00ea/Cargo.toml), tracked source, and executable tests. The RFCs describe requirements and design options; a normative sentence or reserved dependency name does not prove that a service exists. This wiki documents the source after the October 20 update to `0910530`.
+The authoritative implementation map is the root [`Cargo.toml`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/98fa0b6e2613074e0dde68ddfbeb4aed6fa193f0/Cargo.toml), tracked source, and executable tests. The RFCs describe requirements and design options; a normative sentence or reserved dependency name does not prove that a service exists. This wiki documents the source after the October 20 update to `0910530`.
 
 ## What can execute today
 
@@ -19,7 +19,7 @@ The workspace suite at this source checkpoint passed 363 tests with zero failure
 
 ## Product objects versus product services
 
-[`operations.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/8105640da797eae897128e7adccd93717c6e00ea/crates/domain-types/src/operations.rs) defines deposit address state and custody mode, movement identities and acceptance, index cursors, journal entries and holdings, reconciliation checkpoints and cases, workflow triggers/steps/rules, and lifecycle events. Some helpers perform real calculations and consistency checks. Their serialization and commitments participate in the golden vectors.
+[`operations.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/98fa0b6e2613074e0dde68ddfbeb4aed6fa193f0/crates/domain-types/src/operations.rs) defines deposit address state and custody mode, movement identities and acceptance, index cursors, journal entries and holdings, reconciliation checkpoints and cases, workflow triggers/steps/rules, and lifecycle events. Some helpers perform real calculations and consistency checks. Their serialization and commitments participate in the golden vectors.
 
 These types do not supply an indexer, deposit monitoring service, journal persistence engine, reconciler, gas-funding controller, webhook server, or operator console. For example, `LifecycleEventBody.sequence` describes an institution-global gap-free sequence, but a schema field alone does not implement durable webhook delivery and replay. `WorkflowTrigger` provides a deduplicable object shape; a running controller still has to enforce deduplication, spending ceilings, and pause behavior.
 
@@ -29,11 +29,11 @@ The tracked service manifests currently cover builder, coordinator, and broadcas
 
 | Document | Role in this repository | How to use it |
 | --- | --- | --- |
-| [RFC 0001](https://github.com/0xTheSingularity/open-insititutional-custody/blob/8105640da797eae897128e7adccd93717c6e00ea/spec/rfc-0001-open-institutional-custody.md) | Custody authorization, provider, adapter and lifecycle requirements, A-series acceptance scenarios | Trace each claimed invariant to its implementation and focused test |
-| [RFC 0002](https://github.com/0xTheSingularity/open-insititutional-custody/blob/8105640da797eae897128e7adccd93717c6e00ea/spec/rfc-0002-product-completion.md) | Proposed complete treasury workflow, accounting, distribution and C-series completion tests | Distinguish implemented schemas/components from a complete deposit-to-reconciliation product |
-| [RFC 0003](https://github.com/0xTheSingularity/open-insititutional-custody/blob/8105640da797eae897128e7adccd93717c6e00ea/spec/rfc-0003-institution-operated-signer-network.md) | Proposed institution-operated Commonware network and approver light client, N-series requirements | Treat membership, transport, replicated ordering and client trust as new work |
+| [RFC 0001](https://github.com/0xTheSingularity/open-insititutional-custody/blob/98fa0b6e2613074e0dde68ddfbeb4aed6fa193f0/spec/rfc-0001-open-institutional-custody.md) | Custody authorization, provider, adapter and lifecycle requirements, A-series acceptance scenarios | Trace each claimed invariant to its implementation and focused test |
+| [RFC 0002](https://github.com/0xTheSingularity/open-insititutional-custody/blob/98fa0b6e2613074e0dde68ddfbeb4aed6fa193f0/spec/rfc-0002-product-completion.md) | Proposed complete treasury workflow, accounting, distribution and C-series completion tests | Distinguish implemented schemas/components from a complete deposit-to-reconciliation product |
+| [RFC 0003](https://github.com/0xTheSingularity/open-insititutional-custody/blob/98fa0b6e2613074e0dde68ddfbeb4aed6fa193f0/spec/rfc-0003-institution-operated-signer-network.md) | Proposed institution-operated Commonware network and approver light client, N-series requirements | Treat membership, transport, replicated ordering and client trust as new work |
 
-RFC 0002's delivery gates progress from executable protocol contract, through the first complete money loop, to independent operation and a restricted pilot. Its proposed performance/comparison criteria are not measured results. [`handoff.md`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/8105640da797eae897128e7adccd93717c6e00ea/handoff.md) records intended next work, including reconciler, API, protocol documentation, schemas, SDK/distribution, and remaining acceptance harnesses; verify that list against source before implementing it.
+RFC 0002's delivery gates progress from executable protocol contract, through the first complete money loop, to independent operation and a restricted pilot. Its proposed performance/comparison criteria are not measured results. [`handoff.md`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/98fa0b6e2613074e0dde68ddfbeb4aed6fa193f0/handoff.md) records intended next work, including reconciler, API, protocol documentation, schemas, SDK/distribution, and remaining acceptance harnesses; verify that list against source before implementing it.
 
 ## Commonware and approver light client
 
