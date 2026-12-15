@@ -38,9 +38,9 @@ network key, the validators do not sign under the network key alone either
 ## How to use it
 
 The calls run end to end in
-[`tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/1a11a81a3147e6026ba1c7d55cd0b435e6c02e59/crates/crypto-provider-cggmp24-secp256k1/tests/user_share.rs)
+[`tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/106408da84f326c7cabcc033e16742c456b1b113/crates/crypto-provider-cggmp24-secp256k1/tests/user_share.rs)
 (2-of-3) and
-[`tests/user_share_ac.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/1a11a81a3147e6026ba1c7d55cd0b435e6c02e59/crates/crypto-provider-cggmp24-secp256k1/tests/user_share_ac.rs)
+[`tests/user_share_ac.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/106408da84f326c7cabcc033e16742c456b1b113/crates/crypto-provider-cggmp24-secp256k1/tests/user_share_ac.rs)
 (5-of-7 reshared to 5-of-9).
 
 1. **Network key, once per scheme.** Create one
