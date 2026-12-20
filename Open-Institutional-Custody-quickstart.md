@@ -1,6 +1,6 @@
 _Entry-point orientation and task-routing map for the implemented custody workspace, runnable tests, independent approval CLI, and source-grounded architecture and workflow documentation._
 
-For human-facing setup and usage, start with the [root README](https://github.com/0xTheSingularity/open-insititutional-custody/blob/98e642fe63398c2d17801afeaa17fc9d40077e85/README.md) and [documentation home](Home). The guides cover [getting started](Getting-started), [approval client commands](Approval-client), and [development](Development). This wiki supplies the deeper source-and-test reference and task map.
+For human-facing setup and usage, start with the [root README](https://github.com/0xTheSingularity/open-insititutional-custody/blob/4706631ea7e47b6828276c94b1a46fc1ebfbb228/README.md) and [documentation home](Home). The guides cover [getting started](Getting-started), [approval client commands](Approval-client), and [development](Development). This wiki supplies the deeper source-and-test reference and task map.
 
 This repository implements Rust components for independently verified EVM/Solana custody authorization and signing. Its current 21-package workspace includes a policy kernel, authorization authority, pinned chain adapters, signer, development/FROST providers, independent approval CLI, builder/coordinator/broadcaster libraries, durable stores, audit, simulators and conformance/model tests.
 
