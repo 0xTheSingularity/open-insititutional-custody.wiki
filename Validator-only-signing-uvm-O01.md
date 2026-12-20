@@ -1,6 +1,6 @@
 **After one user signature on an order, a quorum of validators signs the order's invocation proof, EVM transaction and Solana message with three dedicated threshold keys and no user party.** This is an isolated rehearsal on test keys and simulated chain evidence. It is not audited and must never hold real funds.
 
-The code is `oic_cosign::executor` ([crates/cosign/src/executor.rs](https://github.com/0xTheSingularity/open-insititutional-custody/blob/fc420953ec61e0da5f7552a549ce0d4bf854cf15/crates/cosign/src/executor.rs)); the user-plus-validator co-sign path in the same crate is unchanged. It answers outcome O01 of uvm release 0 ([0xTheSingularity/uvm#2131](https://github.com/0xTheSingularity/uvm/issues/2131)). The rest of this page lists what each test proves, the defaults that wait on a decision, and what remains open.
+The code is `oic_cosign::executor` ([crates/cosign/src/executor.rs](https://github.com/0xTheSingularity/open-insititutional-custody/blob/98e642fe63398c2d17801afeaa17fc9d40077e85/crates/cosign/src/executor.rs)); the user-plus-validator co-sign path in the same crate is unchanged. It answers outcome O01 of uvm release 0 ([0xTheSingularity/uvm#2131](https://github.com/0xTheSingularity/uvm/issues/2131)). The rest of this page lists what each test proves, the defaults that wait on a decision, and what remains open.
 
 ## Three authorities, one order
 
