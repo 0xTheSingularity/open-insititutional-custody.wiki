@@ -1,16 +1,16 @@
-Use the root [`Cargo.toml`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f43643809a9053103d68a87e32acf11f58812573/Cargo.toml) to identify implemented workspace
+Use the root [`Cargo.toml`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c03490edfefd5da604d82c990cd2e58162533f28/Cargo.toml) to identify implemented workspace
 members. Start from a focused test when changing behavior, then run the full
 workspace suite before handing off a code change.
 
 ## Amp orbs
 
-The executable [setup hook](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f43643809a9053103d68a87e32acf11f58812573/.agents/setup) installs missing native build tools,
+The executable [setup hook](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c03490edfefd5da604d82c990cd2e58162533f28/.agents/setup) installs missing native build tools,
 Rust stable (or the repository's pinned toolchain when present), rustfmt, and clippy.
 It downloads all locked workspace dependencies, including test dependencies, into
 Cargo's registry cache so Amp can include them in project snapshots. Warm setup
 runs reuse the installed tools and Cargo cache without custom cache markers.
 
-The [resume hook](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f43643809a9053103d68a87e32acf11f58812573/.agents/resume) checks that Cargo can resolve the workspace
+The [resume hook](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c03490edfefd5da604d82c990cd2e58162533f28/.agents/resume) checks that Cargo can resolve the workspace
 offline. It does not install dependencies or contact external services. No database,
 RPC credentials, environment files, or persistent development servers are required.
 
@@ -27,8 +27,8 @@ Keep setup changes on the project's default branch so future orbs receive them.
 
 ## Workspace map
 
-Start with the [coordinator integration test](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f43643809a9053103d68a87e32acf11f58812573/services/coordinator/tests/coordinator.rs)
-and its [construction fixtures](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f43643809a9053103d68a87e32acf11f58812573/services/coordinator/tests/common/mod.rs).
+Start with the [coordinator integration test](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c03490edfefd5da604d82c990cd2e58162533f28/services/coordinator/tests/coordinator.rs)
+and its [construction fixtures](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c03490edfefd5da604d82c990cd2e58162533f28/services/coordinator/tests/common/mod.rs).
 They assemble a working transfer before you explore each package.
 
 | Location | Responsibility |
@@ -141,7 +141,7 @@ The installed OpenWiki skill drives `begin → submit_plan → next_page → sub
 validates Claims/evidence, updates indexes/provenance and finalizes. Use its lifecycle
 for generated-page changes instead of editing Claim sidecars, indexes or run state.
 
-Initialization also generates [a GitHub Actions workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f43643809a9053103d68a87e32acf11f58812573/.github/workflows/openwiki-update.yml).
+Initialization also generates [a GitHub Actions workflow](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c03490edfefd5da604d82c990cd2e58162533f28/.github/workflows/openwiki-update.yml).
 That template uses OpenWiki's native OpenAI-provider run and repository secrets.
 It is separate from host-driven Codex authoring. It has not been configured or
 executed by this documentation task. No commit, push, or remote scheduling activation

@@ -32,13 +32,13 @@ draft is not approved, and it is not part of this repository.
 ## How to use it
 
 The full flow runs in
-[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f43643809a9053103d68a87e32acf11f58812573/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
+[`crates/crypto-provider-frost-ed25519/tests/user_share.rs`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c03490edfefd5da604d82c990cd2e58162533f28/crates/crypto-provider-frost-ed25519/tests/user_share.rs).
 
 1. **Network key.** The validators run the existing DKG (`run_dkg`, or
    `dkg_part1..3`). Each validator then calls `set_identity_key(seed)`, and
    calls `set_peer_identity(peer, key)` for every peer.
    With these keys every validator signs its signature share
-   ([`signed_share`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/f43643809a9053103d68a87e32acf11f58812573/crates/crypto-provider-frost/src/signed_share.rs)),
+   ([`signed_share`](https://github.com/0xTheSingularity/open-insititutional-custody/blob/c03490edfefd5da604d82c990cd2e58162533f28/crates/crypto-provider-frost/src/signed_share.rs)),
    `aggregate` accepts only signed shares from validators, and
    `FrostEd25519UserSigner::with_validator_identities` gives the user side
    the same check, so `OicError::culprits` names a proven sender.
